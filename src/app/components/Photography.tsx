@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
 import {
   Dialog,
@@ -161,21 +162,53 @@ export function Photography() {
     root.scrollLeft = Math.max(0, target);
   }, [length]);
 
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setCurrentIndex((prev) => {
+        const next = (prev + delta + length) % length;
+        for (const i of neighborIndices(next, length)) {
+          preloadImage(photos[i].src);
+        }
+        return next;
+      });
+    },
+    [length],
+  );
+
+  const openLightbox = useCallback((index: number) => {
+    setCurrentIndex(index);
+    setLightboxOpen(true);
+    for (const i of neighborIndices(index, photos.length)) {
+      preloadImage(photos[i].src);
+    }
+  }, []);
+
+  const handleLightboxOpenChange = useCallback(
+    (open: boolean) => {
+      setLightboxOpen(open);
+      if (!open) {
+        window.requestAnimationFrame(() => scrollToIndex(currentIndex));
+      }
+    },
+    [scrollToIndex, currentIndex],
+  );
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (lightboxOpen || length <= 1) return;
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        scrollToIndex((currentIndex - 1 + length) % length);
+      if (length <= 1) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      if (lightboxOpen) {
+        stepLightbox(e.key === "ArrowLeft" ? -1 : 1);
+        return;
       }
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        scrollToIndex((currentIndex + 1) % length);
-      }
+      scrollToIndex(
+        (currentIndex + (e.key === "ArrowLeft" ? -1 : 1) + length) % length,
+      );
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [scrollToIndex, currentIndex, lightboxOpen, length]);
+  }, [scrollToIndex, currentIndex, lightboxOpen, length, stepLightbox]);
 
   /** Vertical wheel → horizontal scroll when pointer is over the track (desktop mouse) */
   useEffect(() => {
@@ -213,6 +246,8 @@ export function Photography() {
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      const target = e.target as HTMLElement;
+      if (target.closest("[data-photography-expand]")) return;
       pointerId = e.pointerId;
       startX = e.clientX;
       startScroll = el.scrollLeft;
@@ -339,12 +374,10 @@ export function Photography() {
                     >
                       <button
                         type="button"
-                        onClick={() => {
-                          setCurrentIndex(index);
-                          setLightboxOpen(true);
-                        }}
-                        className="absolute inset-0 w-full h-full p-0 border-0 bg-transparent cursor-[inherit] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EB5097] focus-visible:ring-inset"
-                        aria-label={`View full size: ${photo.caption}`}
+                        data-photography-expand
+                        onClick={() => openLightbox(index)}
+                        className="photography-gallery-expand absolute inset-0 w-full h-full p-0 border-0 bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EB5097] focus-visible:ring-inset"
+                        aria-label={`Expand full size: ${photo.caption}`}
                       >
                         {!loadedIds[photo.id] && (
                           <div
@@ -391,20 +424,44 @@ export function Photography() {
         </ScrollReveal>
       </div>
 
-      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="sm:max-w-5xl bg-black border-white/15 p-0 overflow-hidden gap-0">
+      <Dialog open={lightboxOpen} onOpenChange={handleLightboxOpenChange}>
+        <DialogContent className="photography-lightbox sm:max-w-6xl bg-black border-white/15 p-0 overflow-hidden gap-0">
           <DialogTitle className="sr-only">{current.place}</DialogTitle>
           <DialogDescription className="sr-only">
+            Expanded view. Use arrow keys or Previous and Next to browse.{" "}
             {current.technical}
           </DialogDescription>
-          <img
-            src={current.src}
-            alt={current.alt}
-            decoding="async"
-            onLoad={() => markLoaded(current.id)}
-            onError={() => markLoaded(current.id)}
-            className="w-full h-auto max-h-[80vh] object-contain bg-black"
-          />
+          <div className="relative bg-black">
+            {length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="photography-lightbox-nav photography-lightbox-nav--prev"
+                  aria-label="Previous photo"
+                  onClick={() => stepLightbox(-1)}
+                >
+                  <ChevronLeft className="w-6 h-6" strokeWidth={1.75} />
+                </button>
+                <button
+                  type="button"
+                  className="photography-lightbox-nav photography-lightbox-nav--next"
+                  aria-label="Next photo"
+                  onClick={() => stepLightbox(1)}
+                >
+                  <ChevronRight className="w-6 h-6" strokeWidth={1.75} />
+                </button>
+              </>
+            )}
+            <img
+              key={current.id}
+              src={current.src}
+              alt={current.alt}
+              decoding="async"
+              onLoad={() => markLoaded(current.id)}
+              onError={() => markLoaded(current.id)}
+              className="w-full h-auto max-h-[min(82vh,900px)] object-contain bg-black"
+            />
+          </div>
           <div className="px-6 py-4 border-t border-white/10 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-white text-sm font-medium">{current.place}</p>

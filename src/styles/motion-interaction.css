@@ -187,6 +187,50 @@ a.portfolio-card {
   background: transparent;
 }
 
+.photography-gallery-expand {
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+
+.photography-gallery-scroller.is-grabbing .photography-gallery-expand {
+  cursor: grabbing;
+}
+
+.photography-lightbox {
+  max-width: min(96vw, 72rem);
+}
+
+.photography-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.photography-lightbox-nav:hover {
+  background: rgba(235, 80, 151, 0.25);
+  border-color: rgba(235, 80, 151, 0.45);
+}
+
+.photography-lightbox-nav--prev {
+  left: 12px;
+}
+
+.photography-lightbox-nav--next {
+  right: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-card,
   .portfolio-card__media,
