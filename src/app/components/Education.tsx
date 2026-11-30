@@ -3,6 +3,12 @@ import { ScrollReveal } from "./ScrollReveal";
 export function Education() {
   const education = [
     {
+      id: "product-adoption-appropriation",
+      title: "Get Your Product Used: Adoption and Appropriation",
+      institution: "IxDF - Interaction Design Foundation",
+      year: "Nov 2026",
+    },
+    {
       id: "hugging-face-ai-agents",
       title: "AI Agents Fundamentals",
       institution: "Hugging Face",
