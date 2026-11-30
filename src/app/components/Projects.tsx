@@ -87,7 +87,7 @@ export function Projects({ onNavigateToProject }: ProjectsProps) {
     {
       id: "juice-up",
       title: "Juice Up: Sip, Energize and Repeat",
-      description: "Rebrand, owned checkout & iOS + Android mobile apps",
+      description: "Rebrand, owned checkout, mobile apps & PostHog product analytics",
       readingTime: "10 min",
       image: juiceUpAndroidPromo,
       imageClassName: "object-contain bg-black",

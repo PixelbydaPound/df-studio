@@ -21,7 +21,8 @@
     { "label": "Juice Up: owned checkout & apps", "intentId": "juice-up" },
     { "label": "URC: 0→1 vinyl e-commerce", "intentId": "urc" },
     { "label": "Daniel’s role & focus", "intentId": "role" },
-    { "label": "How outcomes are measured", "intentId": "measurement" }
+    { "label": "How outcomes are measured", "intentId": "measurement" },
+    { "label": "Juice Up: how Daniel measures app growth", "intentId": "juice-up-posthog" }
   ],
   "followUpRoutes": [
     { "label": "What changed in the checkout funnel?", "intentId": "juice-up-checkout" },
@@ -36,6 +37,8 @@
     { "label": "Juice Up outcomes", "intentId": "juice-up" },
     { "label": "GovTech constraints", "intentId": "hrit-maia" },
     { "label": "Juice Up loyalty migration", "intentId": "juice-up" },
+    { "label": "Juice Up: how Daniel measures app growth", "intentId": "juice-up-posthog" },
+    { "label": "Juice Up: privacy on checkout tracking", "intentId": "juice-up-posthog" },
     { "label": "HRIT telemetry", "intentId": "measurement" },
     { "label": "Maia Storybook workflow", "intentId": "avue-maia-ds" },
     { "label": "NDA presentations", "intentId": "nda" },
@@ -152,7 +155,7 @@
     },
     {
       "id": "juice-up",
-      "keywords": ["juice", "checkout", "stripe", "android", "ios", "app store", "loyalty", "coral", "rebrand", "catering"],
+      "keywords": ["juice", "checkout", "stripe", "android", "ios", "app store", "loyalty", "coral", "rebrand", "catering", "posthog", "analytics", "funnel", "expo", "react native", "privacy", "growth", "retention", "conversion"],
       "answer": "",
       "sections": [
         {
@@ -165,11 +168,11 @@
         },
         {
           "title": "Daniel’s role",
-          "body": "Lead product designer and design engineer: brand, checkout and catering flows, mobile UX, and implementation."
+          "body": "Lead product designer and design engineer: brand, checkout and catering flows, mobile UX, product analytics on mobile, and implementation."
         },
         {
           "title": "Approach",
-          "body": "Owned Stripe path on juiceupeats.com; shared menu, payments, and kitchen tickets with native apps; in-app tiered loyalty on owned ordering."
+          "body": "Owned Stripe path on juiceupeats.com; shared menu, payments, and kitchen tickets with native apps; in-app tiered loyalty on owned ordering. Added PostHog on iOS, Android, and the download page to see checkout drop-off and repeat behavior—with strict privacy rules and separate from kitchen or payment systems."
         },
         {
           "title": "Outcomes",
@@ -180,6 +183,7 @@
       "caseStudyId": "juice-up",
       "followUps": [
         "What changed in the checkout funnel?",
+        "Juice Up: how Daniel measures app growth",
         "How do you talk about metrics honestly?",
         "What was the mobile scroll / UX tradeoff?"
       ]
@@ -241,7 +245,7 @@
     },
     {
       "id": "measurement",
-      "keywords": ["metric", "outcome", "measure", "analytics", "clarity", "stripe", "kpi", "data"],
+      "keywords": ["metric", "outcome", "measure", "analytics", "clarity", "stripe", "kpi", "data", "posthog", "funnel", "cohort", "retention", "privacy"],
       "answer": "",
       "sections": [
         {
@@ -250,11 +254,11 @@
         },
         {
           "title": "Sources",
-          "body": "Stripe and kitchen tickets (revenue), Vercel Analytics and Microsoft Clarity (web funnel), store consoles (mobile installs), partner context for GovTech and banking."
+          "body": "Stripe and kitchen tickets (revenue truth), PostHog on Juice Up mobile and the get-app page (guest behavior), Vercel Analytics and Microsoft Clarity (web), App Store and Play Console (installs), plus stakeholder context on GovTech and banking work."
         },
         {
           "title": "Juice Up example",
-          "body": "~20% online pickup and ~25% digital base tied to loyalty migration are owner-reported; web checkout gains are not attributed to the app alone."
+          "body": "~20% online pickup and ~25% digital base tied to loyalty migration are owner-reported; web checkout gains are not attributed to the app alone. Shop tools show sales; PostHog shows where guests struggle before they pay or skip a second order—not kitchen or card data. Tracking is live through beta and store releases; Daniel does not quote unaudited funnel percentages in screening answers."
         },
         {
           "title": "Enterprise",
@@ -263,7 +267,37 @@
       ],
       "sourceLabel": "Juice Up → Measurement",
       "caseStudyId": "juice-up",
-      "followUps": ["Juice Up loyalty migration", "HRIT telemetry"]
+      "followUps": ["Juice Up loyalty migration", "Juice Up: how Daniel measures app growth", "HRIT telemetry"]
+    },
+    {
+      "id": "juice-up-posthog",
+      "keywords": ["posthog", "product analytics", "expo", "react native", "funnel", "checkout_started", "first order", "cohort", "identify", "supabase", "privacy", "pii", "replay", "get-app", "netlify", "eas", "beta", "ga", "adoption", "retention", "catering", "utm", "wallet", "apple pay", "google pay", "growth", "instrumentation", "measure", "tracking", "drop off", "repeat order"],
+      "answer": "",
+      "sections": [
+        {
+          "title": "Why it mattered",
+          "body": "Juice Up could see paid orders in shop tools, but not why people quit before their first app order or never came back. Daniel added PostHog on the mobile apps and the get-the-app page to measure downloads, checkout completion, and repeat orders—without mixing that into kitchen screens or card payment data."
+        },
+        {
+          "title": "What Daniel did",
+          "body": "Owned what to measure and what to avoid for a small food brand: wired tracking into iOS, Android, and the download funnel, and mapped the path from opening the app through cart and pay to a first order (plus catering interest). Shipped through beta and App Store / Play releases using PostHog and Expo / React Native."
+        },
+        {
+          "title": "Privacy",
+          "body": "Kept it light-touch on purpose: no guest email or phone in analytics, no screen recording on checkout or payment screens, order size in broad bands instead of exact dollars. Signed-in guests are tied to an internal login id only—not contact info."
+        },
+        {
+          "title": "How it fits",
+          "body": "Stripe and kitchen tools still mean money and fulfillment truth. PostHog means guest behavior—where people drop off, wallet pay vs card, whether the download page drives opens. Web still uses Clarity and Vercel; app stores show installs. PostHog connects the product story across those pieces."
+        },
+        {
+          "title": "Honest framing",
+          "body": "Built visibility for first order, repeat weekly orders, download-to-open, and catering sign-ups. Early rollout—infrastructure and dashboards, not headline ROI percentages in screening chat. Technical detail and event naming are on the Juice Up case study under Measurement & monitoring."
+        }
+      ],
+      "sourceLabel": "Juice Up → Measurement & monitoring",
+      "caseStudyId": "juice-up",
+      "followUps": ["How do you talk about metrics honestly?", "What changed in the checkout funnel?", "Juice Up outcomes"]
     },
     {
       "id": "juice-up-catering",

@@ -68,7 +68,7 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
           className="text-white/60 mb-4"
           style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
         >
-          E-Commerce, iOS & Android Apps & Owned Checkout
+          E-Commerce, iOS &amp; Android Apps, Owned Checkout &amp; Product Analytics
         </motion.p>
 
         {/* Title */}
@@ -116,6 +116,7 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                 <p>Android & iOS Mobile App UX</p>
                 <p>Loyalty, Reorder & In-App Pay</p>
                 <p>3D Art Direction</p>
+                <p>Product Analytics &amp; Growth Instrumentation</p>
               </div>
             </div>
 
@@ -126,14 +127,15 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                 <p><span className="text-white">Pickup checkout:</span> juiceupeats.com cart/checkout, Stripe Elements, Netlify Functions</p>
                 <p><span className="text-white">Android app:</span> Google Play listing, shared menu &amp; payment backend (Netlify), Google Pay + card checkout</p>
                 <p><span className="text-white">iOS app:</span> App Store (Juice Up Eats), shared menu &amp; payment backend (Netlify), Apple Pay + card checkout</p>
-                <p><span className="text-white">Monitoring:</span> Stripe, Microsoft Clarity, Vercel Analytics, Google Play Console, App Store Connect</p>
+                <p><span className="text-white">Monitoring:</span> Stripe, PostHog (product), Microsoft Clarity, Vercel Analytics, Google Play Console, App Store Connect</p>
+                <p><span className="text-white">Product analytics:</span> PostHog (US cloud), Expo / React Native, posthog-js on Netlify get-app, EAS env, Supabase Auth (identify)</p>
                 <p><span className="text-white">UI:</span> Radix UI, shadcn/ui, brand system shared across web and mobile</p>
               </div>
             </div>
 
             <div>
               <h3 className="text-white mb-2">Timeline</h3>
-              <p className="text-white/60">7-day rebrand · owned Stripe checkout · Android on Google Play (Oct 2025) · iOS on the App Store</p>
+              <p className="text-white/60">7-day rebrand · owned Stripe checkout · Android on Google Play (Oct 2025) · iOS on the App Store · PostHog product analytics (beta builds → GA releases)</p>
             </div>
           </motion.div>
 
@@ -171,6 +173,13 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                   Native apps on <span className="text-white">Google Play and the App Store</span> extended the same brand, menu, and payment rails into home-screen channels with loyalty tiers, one-tap reorder, and wallet-native checkout. Moving repeat guests off a{" "}
                   <span className="text-white">legacy in-store rewards program</span> into unified in-app loyalty on owned checkout helped expand the{" "}
                   <span className="text-white">digital revenue base by ~25%</span> (owner-reported), on top of the earlier pickup checkout lift.
+                </p>
+                <p>
+                  Implemented privacy-conscious product analytics with <span className="text-white">PostHog</span> across
+                  the Expo mobile apps and the Netlify get-app funnel to measure adoption, checkout conversion, and repeat
+                  purchase—not kitchen ops or PCI data. Shop dashboards still show paid orders and member counts; PostHog
+                  answers where guests drop off before their first order, whether wallet pay completes better than card, and
+                  how catering and sign-up contribute to growth.
                 </p>
                 <a href="https://www.juiceupeats.com" target="_blank" rel="noopener noreferrer" className="block text-[#EB5097] hover:text-white transition-colors">
                   www.juiceupeats.com
@@ -246,68 +255,14 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                 <p>
                   <span className="text-white">Mobile stores (live):</span> Android and iOS share catalog, Stripe, and
                   kitchen-ticket routing. Near-term focus is installs, first order, stability, and 30 to 90 day repeat.
-                  See measurement plan below.
+                  <span className="text-white"> PostHog</span> (beta through GA builds) instruments funnels alongside store
+                  consoles—instrumentation detail in{" "}
+                  <a href="#measurement" className="text-[#EB5097] hover:text-white transition-colors">
+                    Measurement &amp; monitoring
+                  </a>{" "}
+                  below.
                 </p>
               </div>
-            </div>
-
-            {/* Measurement & monitoring */}
-            <div className="mb-16" id="measurement">
-              <h2 className="text-2xl mb-6">Measurement &amp; monitoring</h2>
-              <p className="text-white/60 text-lg max-w-3xl mb-8">
-                Ongoing instrumentation separates <span className="text-white">revenue truth</span> (Stripe) from{" "}
-                <span className="text-white">quantitative traffic</span> (Vercel Analytics) and{" "}
-                <span className="text-white">qualitative UX</span> (Microsoft Clarity), used to benchmark checkout and
-                menu changes without blocking the guest experience.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full max-w-4xl text-left text-sm border border-white/10 rounded-xl overflow-hidden">
-                  <thead>
-                    <tr className="bg-white/5 text-white/70">
-                      <th className="px-4 py-3 font-medium">Layer</th>
-                      <th className="px-4 py-3 font-medium">Tools</th>
-                      <th className="px-4 py-3 font-medium">Use</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-white/60 divide-y divide-white/10">
-                    <tr>
-                      <td className="px-4 py-3 text-white">Online revenue</td>
-                      <td className="px-4 py-3">Stripe, kitchen tickets</td>
-                      <td className="px-4 py-3">Paid pickup volume, AOV, failed payments; validates ~20% online narrative</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-white">Web (quant)</td>
-                      <td className="px-4 py-3">Vercel Analytics</td>
-                      <td className="px-4 py-3">Paths, devices, referrers (e.g. Play UTM), performance signals</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-white">Web (qual)</td>
-                      <td className="px-4 py-3">Microsoft Clarity</td>
-                      <td className="px-4 py-3">Session replay, heatmaps, checkout friction on menu → cart → pay</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-white">Android</td>
-                      <td className="px-4 py-3">Google Play Console</td>
-                      <td className="px-4 py-3">Installs, crashes, store conversion; baseline from launch</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-white">iOS</td>
-                      <td className="px-4 py-3">App Store Connect</td>
-                      <td className="px-4 py-3">Same funnel metrics as Android; cohort compare across platforms</td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-white">Ops</td>
-                      <td className="px-4 py-3">Netlify Functions / logs</td>
-                      <td className="px-4 py-3">Stripe webhooks, checkout → kitchen-ticket reliability</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-white/50 text-base max-w-3xl mt-6">
-                Cadence: weeks 1–2 establish Android baseline; 30-day readout on web funnel + app installs; 90-day review
-                on repeat and owned vs. marketplace channel mix. Clarity and Vercel inform iteration; they do not replace
-                Stripe or owner reporting for revenue.
-              </p>
             </div>
 
             {/* Challenge & Solution */}
@@ -606,6 +561,163 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                   </p>
                 </div>
 
+                {/* Measurement & monitoring */}
+                <div className="!mt-12" id="measurement">
+                  <h2 className="text-2xl mb-6 text-white">Measurement &amp; monitoring</h2>
+                  <p className="text-lg max-w-3xl mb-8">
+                    Ongoing instrumentation separates <span className="text-white">revenue truth</span> (Stripe) from{" "}
+                    <span className="text-white">product behavior</span> (PostHog on mobile and get-app),{" "}
+                    <span className="text-white">quantitative web traffic</span> (Vercel Analytics), and{" "}
+                    <span className="text-white">qualitative UX</span> (Microsoft Clarity on juiceupeats.com)—used to benchmark
+                    checkout and menu changes without blocking the guest experience.
+                  </p>
+                  <div className="mb-12 max-w-3xl" id="product-analytics">
+                    <h3 className="text-xl text-white mb-4">Product analytics (PostHog)</h3>
+                    <p className="text-lg mb-6">
+                      For Juice Up Eats (pickup ordering, rewards, catering — Coral Springs, FL), I added PostHog as the
+                      product analytics layer on top of existing Supabase and Stripe ops data. A small analytics module on{" "}
+                      <span className="text-white">React Native (Expo)</span> with{" "}
+                      <span className="text-white">posthog-react-native</span> and{" "}
+                      <span className="text-white">posthog-js</span> on the get-app page wires navigation screen tracking, a
+                      checkout funnel (cart → pay → first order), and Supabase user identify after login—without emailing PII
+                      or enabling session replay on payment screens. Staff and scouter builds are excluded so shop metrics stay
+                      clean.
+                    </p>
+                    <ul className="space-y-3 mb-8">
+                      <li className="flex items-start gap-3">
+                        <span className="text-[#EB5097] mt-1.5">•</span>
+                        <span>
+                          Owned analytics strategy for a multi-platform food app: adoption, retention, and growth KPIs aligned
+                          with first app order, repeat purchase, and catering.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-[#EB5097] mt-1.5">•</span>
+                        <span>
+                          Integrated PostHog (US cloud) on iOS, Android, and web (Netlify get-app) with env-based config in EAS
+                          builds and local dev.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-[#EB5097] mt-1.5">•</span>
+                        <span>
+                          Stable event taxonomy (
+                          <span className="text-white font-mono text-sm">checkout_started</span>,{" "}
+                          <span className="text-white font-mono text-sm">payment_succeeded</span>,{" "}
+                          <span className="text-white font-mono text-sm">first_order_completed</span>, catering and deep-link
+                          events) for funnels and cohorts.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-[#EB5097] mt-1.5">•</span>
+                        <span>
+                          Privacy-by-design: no email or phone in events, coarse order value bands instead of exact totals,
+                          session replay off, redacted screen names on checkout and payment flows; identify via Supabase user id
+                          only.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-[#EB5097] mt-1.5">•</span>
+                        <span>
+                          Product analytics separate from operations: kitchen queue, Stripe revenue, and staff adoption RPCs
+                          unchanged; PostHog fills the behavioral gap before pay.
+                        </span>
+                      </li>
+                    </ul>
+                    <div className="grid sm:grid-cols-2 gap-4 mb-8">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                        <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Problem</p>
+                        <p className="text-sm">
+                          Shop tools showed paid orders and member counts, not why guests abandoned checkout or never placed a
+                          second order.
+                        </p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                        <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Solution</p>
+                        <p className="text-sm">
+                          Client-side PostHog with a deliberate event schema and privacy rules, plus get-app web events for
+                          download attribution.
+                        </p>
+                      </div>
+                    </div>
+                    <p className="text-white/50 text-base mb-6">
+                      <span className="text-white">Impact (intent as builds roll out):</span> Product and ownership can iterate
+                      on onboarding, checkout, rewards, and catering using live funnels—not guesswork. Funnel views below are
+                      instrumented targets, not audited lifts.
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-3 mb-4">
+                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
+                        App open → cart → checkout → paid → first order
+                      </div>
+                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
+                        Weekly retention on paid orders
+                      </div>
+                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
+                        Get-app page + UTMs → app opens
+                      </div>
+                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
+                        Catering inquiry → submit conversion
+                      </div>
+                    </div>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full max-w-4xl text-left text-sm border border-white/10 rounded-xl overflow-hidden">
+                      <thead>
+                        <tr className="bg-white/5 text-white/70">
+                          <th className="px-4 py-3 font-medium">Layer</th>
+                          <th className="px-4 py-3 font-medium">Tools</th>
+                          <th className="px-4 py-3 font-medium">Use</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/10">
+                        <tr>
+                          <td className="px-4 py-3 text-white">Online revenue</td>
+                          <td className="px-4 py-3">Stripe, kitchen tickets</td>
+                          <td className="px-4 py-3">Paid pickup volume, AOV, failed payments; validates ~20% online narrative</td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">Product behavior</td>
+                          <td className="px-4 py-3">PostHog (US cloud)</td>
+                          <td className="px-4 py-3">
+                            Mobile + get-app funnels: adoption, cart → pay → first order, wallet vs card, catering, deep links;
+                            Supabase id identify only
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">Web (quant)</td>
+                          <td className="px-4 py-3">Vercel Analytics</td>
+                          <td className="px-4 py-3">Paths, devices, referrers (e.g. Play UTM), performance signals</td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">Web (qual)</td>
+                          <td className="px-4 py-3">Microsoft Clarity</td>
+                          <td className="px-4 py-3">Session replay, heatmaps, checkout friction on menu → cart → pay</td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">Android</td>
+                          <td className="px-4 py-3">Google Play Console</td>
+                          <td className="px-4 py-3">Installs, crashes, store conversion; baseline from launch</td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">iOS</td>
+                          <td className="px-4 py-3">App Store Connect</td>
+                          <td className="px-4 py-3">Same funnel metrics as Android; cohort compare across platforms</td>
+                        </tr>
+                        <tr>
+                          <td className="px-4 py-3 text-white">Ops</td>
+                          <td className="px-4 py-3">Netlify Functions / logs</td>
+                          <td className="px-4 py-3">Stripe webhooks, checkout → kitchen-ticket reliability</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-white/50 text-base max-w-3xl mt-6">
+                    Cadence: weeks 1–2 establish Android baseline; 30-day readout on web funnel + app installs + PostHog
+                    checkout funnels; 90-day review on repeat and owned vs. marketplace channel mix. PostHog, Clarity, and
+                    Vercel inform iteration; they do not replace Stripe, kitchen tickets, or owner reporting for revenue.
+                  </p>
+                </div>
+
                 <div className="grid md:grid-cols-2 gap-12">
                   <div className="bg-white/5 rounded-2xl p-8 border border-white/10">
                     <h3 className="text-white text-2xl mb-6">Product strategy</h3>
@@ -654,7 +766,8 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                       <p className="text-white text-sm font-medium mb-1">Mobile stores: learning</p>
                       <p>
                         Google Play and App Store listings are live. Installs, first order, and 30 to 90 day repeat are
-                        tracked in Play Console and App Store Connect, paired with Clarity and Vercel on referral paths.
+                        tracked in Play Console and App Store Connect, paired with PostHog funnels, Clarity, and Vercel on
+                        referral paths.
                       </p>
                     </div>
                   </div>
@@ -1035,13 +1148,17 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                         <span className="text-white block mb-1">UI:</span>
                         Radix UI, shadcn/ui, shared Juice Up design tokens
                       </div>
+                      <div>
+                        <span className="text-white block mb-1">Product analytics:</span>
+                        PostHog · Expo / React Native · TypeScript · posthog-js (get-app) · EAS · Supabase Auth (identify)
+                      </div>
                    </div>
                 </div>
               </div>
 
               <div className="mt-12 p-6 bg-white/5 rounded-2xl border border-white/10">
                  <p className="text-white/60">
-                    <strong className="text-white">System Architecture:</strong> The marketing site runs on Vite with Firebase for catalog and legacy lead capture, plus first-party pickup and catering funnels on juiceupeats.com. Consumer cart lives in the browser; catering packs on /catering; both pay through Stripe with kitchen routing on Netlify. The Android and iOS apps call the same mobile backend host for payments and fulfillment routing.
+                    <strong className="text-white">System Architecture:</strong> The marketing site runs on Vite with Firebase for catalog and legacy lead capture, plus first-party pickup and catering funnels on juiceupeats.com. Consumer cart lives in the browser; catering packs on /catering; both pay through Stripe with kitchen routing on Netlify. The Android and iOS apps call the same mobile backend host for payments and fulfillment routing. Product analytics runs client-side via PostHog on mobile and the get-app surface, separate from kitchen and PCI-bound ops data.
                  </p>
               </div>
             </div>
