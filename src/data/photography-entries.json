@@ -27,7 +27,6 @@
   {"id":"amsterdam-red-light","city":"Amsterdam","place":"Centrum","file":"amsterdam-red-light.jpg"},
   {"id":"amsterdam-canal","city":"Amsterdam","place":"Amsterdam, canal","file":"amsterdam-canal.jpg"},
   {"id":"amsterdam-750","city":"Amsterdam","place":"Amsterdam, Museumplein","file":"amsterdam-750.jpg"},
-  {"id":"amsterdam-arched-shops","city":"Amsterdam","place":"Amsterdam, arched shopfronts","file":"arched-shops.jpg"},
   {"id":"amsterdam-bike-rental","city":"Amsterdam","place":"Amsterdam, street signage","file":"bike-rental-sign.jpg"},
 
   {"id":"hague-laakhaven-1","city":"The Hague","place":"Laakhaven","file":"hague-laakhaven-1.jpg"},
@@ -38,6 +37,7 @@
 
   {"id":"rotterdam-lyceum","city":"Rotterdam","place":"Rotterdam","file":"rotterdam-lyceum.jpg"},
   {"id":"rotterdam-cs","city":"Rotterdam","place":"Centraal Station, CS-Kwartier","file":"rotterdam-cs.jpg"},
+  {"id":"rotterdam-clone-records","city":"Rotterdam","place":"Clone Records","file":"arched-shops.jpg"},
 
   {"id":"rome-vatican","city":"Vatican City","place":"Vatican City","file":"rome-vatican.jpg"},
   {"id":"romea-25","city":"Rome","place":"Rome","file":"romea-25.jpg"},
