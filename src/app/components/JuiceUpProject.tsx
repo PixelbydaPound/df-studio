@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
 import juiceUpImage from "figma:asset/ec5c9f654ffd53a331f6467ea48686a76c3c640d.png";
 import logoOriginal from "figma:asset/fd9ce0ee04def711ade70fb60e7c393846163c0c.png";
 import logoRedraw from "figma:asset/06b7fa177a53390714a3afd1b22cfaed3063cecc.png";
@@ -17,6 +18,7 @@ import juiceUpCateringHero from "../../assets/juice-up-catering-packs.jpg";
 import juiceUpCateringBuildPacks from "../../assets/juice-up-catering-build-packs.jpg";
 import juiceUpCateringDelivery from "../../assets/juice-up-catering-delivery-pay.jpg";
 import juiceUpCateringPayment from "../../assets/juice-up-catering-payment.jpg";
+import juiceUpPosthogCheckoutFunnel from "../../assets/juice-up-posthog-checkout-funnel-30d.png";
 import chalkboardMenu from "figma:asset/4538f9e0fc0d2179c0bf849a56c46ee2238e6ba5.png";
 import digitalMenuCloseup from "figma:asset/f1afbd8a9ace1049ef49ed6a97f7f231f3320ea7.png";
 import digitalMenuWide from "figma:asset/4d8a67311bb1cbd96c49f3526d642f4c71e6bbf5.png";
@@ -53,13 +55,56 @@ const MENU_CAROUSEL_SLIDES = [
   },
 ] as const;
 
+const CONTENT_INDEX = [
+  { id: "overview", label: "Overview" },
+  { id: "challenge-solution", label: "Challenge & Solution" },
+  { id: "logo-remake", label: "Logo Remake" },
+  { id: "style-guide", label: "Style Guide" },
+  { id: "design-principles", label: "Design Principles" },
+  { id: "checkout", label: "Owned Checkout" },
+  { id: "mobile-app", label: "Mobile Apps" },
+  { id: "measurement", label: "Measurement" },
+  { id: "catering", label: "Catering" },
+  { id: "menu-alignment", label: "Menu Alignment" },
+  { id: "outcome", label: "Outcome" },
+  { id: "technical", label: "Technical & Stack" },
+] as const;
+
+const helveticaNow =
+  '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif';
+
 export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectProps) {
+  const [isIndexVisible, setIsIndexVisible] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const endSection = document.getElementById("technical");
+      if (!endSection) return;
+      const sectionBottom = endSection.offsetTop + endSection.offsetHeight;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      setIsIndexVisible(scrollBottom <= sectionBottom + 100);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleScrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+    const offset = 100;
+    const top =
+      element.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
   return (
     <div
       className="min-h-screen text-white pb-[max(2rem,env(safe-area-inset-bottom))]"
       style={{ paddingTop: "64px" }}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 lg:pr-[17.5rem]">
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -81,6 +126,36 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
         >
           Juice Up<span style={{ color: '#EB5097' }}>.</span>
         </motion.h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: isIndexVisible ? 1 : 0, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="hidden lg:block fixed right-12 w-[200px] z-50"
+          style={{
+            top: "calc(64px + 2rem)",
+            pointerEvents: isIndexVisible ? "auto" : "none",
+          }}
+        >
+          <div className="bg-white/5 border border-white/10 rounded-xl p-6 max-h-[calc(100vh-6rem)] overflow-y-auto">
+            <h3 className="text-white mb-6" style={{ fontFamily: helveticaNow }}>
+              Content
+            </h3>
+            <nav className="space-y-3">
+              {CONTENT_INDEX.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleScrollToSection(id)}
+                  className="block text-left w-full text-white/60 hover:text-white transition-colors cursor-pointer text-sm"
+                  style={{ fontFamily: helveticaNow }}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        </motion.div>
 
         {/* Main Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -206,61 +281,16 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                 >
                   App Store: Juice Up Eats (iOS)
                 </a>
-              </div>
-            </div>
-
-            {/* Outcome */}
-            <div className="mb-16" id="outcome">
-              <h2 className="text-2xl mb-6">Outcome</h2>
-              <p className="text-white/60 text-lg max-w-3xl mb-8">
-                Rebrand, owned <span className="text-white">Stripe checkout</span> on juiceupeats.com, and native mobile
-                ordering on one catalog and kitchen-ticket path instead of sending pay intent to Toast, DoorDash, or Uber
-                Eats at checkout.
-              </p>
-
-              <div className="grid sm:grid-cols-3 gap-4 mb-8 max-w-4xl">
-                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
-                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Online pickup</p>
-                  <p className="text-2xl text-white mb-1">~20%</p>
-                  <p className="text-white/50 text-sm">Higher online revenue (owner-reported) after owned Stripe checkout vs. marketplace/POS handoffs</p>
-                </div>
-                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
-                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Digital loyalty</p>
-                  <p className="text-2xl text-white mb-1">~25%</p>
-                  <p className="text-white/50 text-sm">Growth in the digital revenue base (owner-reported) after converting repeat guests from a legacy rewards program into in-app tiers on owned ordering</p>
-                </div>
-                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
-                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Mobile stores</p>
-                  <p className="text-2xl text-white mb-1">Live</p>
-                  <p className="text-white/50 text-sm">Google Play and App Store; shared menu, Stripe, and kitchen tickets. Store metrics are in a learning window.</p>
-                </div>
-              </div>
-
-              <div className="text-white/60 text-lg max-w-3xl space-y-4">
-                <p>
-                  <span className="text-white">Online pickup (measured):</span> After moving payment to Stripe on
-                  juiceupeats.com, the owner reported roughly{" "}
-                  <span className="text-white">~20% higher online revenue</span> versus the prior flow that pushed orders
-                  through third-party marketplaces and POS handoffs. Scope is digital pickup on owned surfaces, not total
-                  in-store sales. Owner-reported; not third-party audited.
-                </p>
-                <p>
-                  <span className="text-white">Loyalty migration (owner-reported):</span> Repeat guests previously on a{" "}
-                  <span className="text-white">legacy rewards program</span> (POS and paper-style redemption with weak
-                  tie-in to digital checkout) moved into tiered in-app rewards on web and mobile. The owner described
-                  roughly <span className="text-white">~25% expansion of the digital revenue base</span> as those buyers
-                  shifted to owned pickup and app reorder. Scope is digital orders on Juice Up surfaces, not total
-                  register volume. Owner-reported; not third-party audited.
-                </p>
-                <p>
-                  <span className="text-white">Mobile stores (live):</span> Android and iOS share catalog, Stripe, and
-                  kitchen-ticket routing. Near-term focus is installs, first order, stability, and 30 to 90 day repeat.
-                  <span className="text-white"> PostHog</span> (beta through GA builds) instruments funnels alongside store
-                  consoles—instrumentation detail in{" "}
-                  <a href="#measurement" className="text-[#EB5097] hover:text-white transition-colors">
-                    Measurement &amp; monitoring
-                  </a>{" "}
-                  below.
+                <p className="text-white/50 text-base pt-2">
+                  Owner-reported outcomes (~20% online pickup, ~25% digital loyalty base) are detailed in{" "}
+                  <button
+                    type="button"
+                    onClick={() => handleScrollToSection("outcome")}
+                    className="text-[#EB5097] hover:text-white transition-colors cursor-pointer"
+                  >
+                    Outcome
+                  </button>{" "}
+                  at the end of this case study.
                 </p>
               </div>
             </div>
@@ -624,6 +654,32 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                         </span>
                       </li>
                     </ul>
+                    <figure className="mb-8 max-w-5xl">
+                      <p className="text-white/40 text-xs uppercase tracking-wider mb-3">
+                        Checkout funnel monitoring (PostHog)
+                      </p>
+                      <div className="rounded-2xl overflow-hidden border border-white/10 bg-white">
+                        <img
+                          src={juiceUpPosthogCheckoutFunnel}
+                          alt="PostHog funnel: cart viewed to payment succeeded over the last 30 days for Juice Up Eats"
+                          className="w-full h-auto"
+                        />
+                      </div>
+                      <figcaption className="text-white/50 text-sm mt-4 space-y-2">
+                        <p>
+                          Last 30 days on owned checkout: about{" "}
+                          <span className="text-white">21%</span> of cart views completed payment; median time to convert{" "}
+                          <span className="text-white">~1m 47s</span>. Largest drop-off after checkout starts is at{" "}
+                          <span className="text-white">payment method selection</span>—used for ongoing product monitoring,
+                          not third-party revenue audits.
+                        </p>
+                        <p>
+                          Outcome percentages on this case study (~20% online pickup, ~25% digital loyalty base) remain{" "}
+                          <span className="text-white">owner-reported</span> from Stripe and scoped shop data; they are not
+                          derived from this funnel conversion rate.
+                        </p>
+                      </figcaption>
+                    </figure>
                     <div className="grid sm:grid-cols-2 gap-4 mb-8">
                       <div className="bg-white/5 border border-white/10 rounded-xl p-5">
                         <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Problem</p>
@@ -641,24 +697,10 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                       </div>
                     </div>
                     <p className="text-white/50 text-base mb-6">
-                      <span className="text-white">Impact (intent as builds roll out):</span> Product and ownership can iterate
-                      on onboarding, checkout, rewards, and catering using live funnels—not guesswork. Funnel views below are
-                      instrumented targets, not audited lifts.
+                      <span className="text-white">Also instrumented:</span> app open → first order, weekly repeat on paid
+                      orders, get-app + UTMs → app opens, and catering inquiry → submit—dashboards expand as beta and store
+                      builds mature.
                     </p>
-                    <div className="grid sm:grid-cols-2 gap-3 mb-4">
-                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
-                        App open → cart → checkout → paid → first order
-                      </div>
-                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
-                        Weekly retention on paid orders
-                      </div>
-                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
-                        Get-app page + UTMs → app opens
-                      </div>
-                      <div className="border border-white/10 rounded-lg px-4 py-3 text-sm">
-                        Catering inquiry → submit conversion
-                      </div>
-                    </div>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full max-w-4xl text-left text-sm border border-white/10 rounded-xl overflow-hidden">
@@ -673,7 +715,7 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                         <tr>
                           <td className="px-4 py-3 text-white">Online revenue</td>
                           <td className="px-4 py-3">Stripe, kitchen tickets</td>
-                          <td className="px-4 py-3">Paid pickup volume, AOV, failed payments; validates ~20% online narrative</td>
+                          <td className="px-4 py-3">Paid pickup volume, AOV, failed payments; owner-reported ~20% online lift</td>
                         </tr>
                         <tr>
                           <td className="px-4 py-3 text-white">Product behavior</td>
@@ -1059,6 +1101,66 @@ export function JuiceUpProject({ onBack, onNavigateToProject }: JuiceUpProjectPr
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Outcome */}
+            <div className="mb-16" id="outcome">
+              <h2 className="text-2xl mb-6">Outcome</h2>
+              <p className="text-white/60 text-lg max-w-3xl mb-8">
+                Rebrand, owned <span className="text-white">Stripe checkout</span> on juiceupeats.com, and native mobile
+                ordering on one catalog and kitchen-ticket path instead of sending pay intent to Toast, DoorDash, or Uber
+                Eats at checkout.
+              </p>
+
+              <div className="grid sm:grid-cols-3 gap-4 mb-8 max-w-4xl">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Online pickup</p>
+                  <p className="text-2xl text-white mb-1">~20%</p>
+                  <p className="text-white/50 text-sm">Higher online revenue (owner-reported) after owned Stripe checkout vs. marketplace/POS handoffs</p>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Digital loyalty</p>
+                  <p className="text-2xl text-white mb-1">~25%</p>
+                  <p className="text-white/50 text-sm">Growth in the digital revenue base (owner-reported) after converting repeat guests from a legacy rewards program into in-app tiers on owned ordering</p>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Mobile stores</p>
+                  <p className="text-2xl text-white mb-1">Live</p>
+                  <p className="text-white/50 text-sm">Google Play and App Store; shared menu, Stripe, and kitchen tickets. Store metrics are in a learning window.</p>
+                </div>
+              </div>
+
+              <div className="text-white/60 text-lg max-w-3xl space-y-4">
+                <p>
+                  <span className="text-white">Online pickup (measured):</span> After moving payment to Stripe on
+                  juiceupeats.com, the owner reported roughly{" "}
+                  <span className="text-white">~20% higher online revenue</span> versus the prior flow that pushed orders
+                  through third-party marketplaces and POS handoffs. Scope is digital pickup on owned surfaces, not total
+                  in-store sales. Owner-reported; not third-party audited.
+                </p>
+                <p>
+                  <span className="text-white">Loyalty migration (owner-reported):</span> Repeat guests previously on a{" "}
+                  <span className="text-white">legacy rewards program</span> (POS and paper-style redemption with weak
+                  tie-in to digital checkout) moved into tiered in-app rewards on web and mobile. The owner described
+                  roughly <span className="text-white">~25% expansion of the digital revenue base</span> as those buyers
+                  shifted to owned pickup and app reorder. Scope is digital orders on Juice Up surfaces, not total
+                  register volume. Owner-reported; not third-party audited.
+                </p>
+                <p>
+                  <span className="text-white">Mobile stores (live):</span> Android and iOS share catalog, Stripe, and
+                  kitchen-ticket routing. Near-term focus is installs, first order, stability, and 30 to 90 day repeat.
+                  <span className="text-white"> PostHog</span> (beta through GA builds) instruments funnels alongside store
+                  consoles—see{" "}
+                  <button
+                    type="button"
+                    onClick={() => handleScrollToSection("measurement")}
+                    className="text-[#EB5097] hover:text-white transition-colors cursor-pointer"
+                  >
+                    Measurement &amp; monitoring
+                  </button>{" "}
+                  in Mobile Apps.
+                </p>
               </div>
             </div>
 
