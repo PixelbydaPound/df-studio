@@ -116,7 +116,7 @@
         },
         {
           "title": "Outcomes",
-          "body": "Unified visual foundations, AI-adaptive interaction patterns, and faster design-to-code iteration. Documented on the Maia case study with Storybook and token examples."
+          "body": "Program-reported on DoD HRIT pilots (vs legacy-library baseline): ~24% faster pilot development, ~15% less QA and component audit effort per release, ~28% shorter design-to-dev handoff, ~87% of pilot UI from approved Maia components. Measured via pilot milestones, logged QA/audit hours, Storybook adoption, and drift tickets—not third-party audited."
         }
       ],
       "sourceLabel": "Maia design system case study",

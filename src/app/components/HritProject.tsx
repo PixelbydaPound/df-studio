@@ -23,13 +23,6 @@ import candidateInterface6 from "figma:asset/b3d33cb881093a4327c010d180d1e99d622
 import managerInterface1 from "figma:asset/5441e4fddf2446d3cb0683a34984c1ccff665d07.png";
 import managerInterface2 from "figma:asset/c156ffbd841e9df62c243bcbfef8d341ee96254e.png";
 import managerInterface3 from "figma:asset/cabaa1c9149ee96638e34fc3e0102317be2b3574.png";
-import avatarJosh from "figma:asset/8ad14efc385c44224d799b843086e7dbd4b08f15.png";
-import avatarHannah from "figma:asset/ff278087ef561a9799430e5bca180462704fec21.png";
-import avatarJames from "figma:asset/5fdceefd4796b5948547abdc4d19cb7365e24b6a.png";
-import avatarMatt from "figma:asset/12a3ec37ca809b6b381d36a0f1f81f04ad7d1c1e.png";
-import avatarKarl from "figma:asset/f97bb00a4ef2e75a15a2ad098b2bb776e70c0fd7.png";
-import avatarMonty from "figma:asset/c9f8f2ef859cc81ad63b114ec954d6d3f9ad7fac.png";
-import avatarDaniel from "figma:asset/388b535163e57fc79f201828d5784df63990acf0.png";
 import legacyHomeScreen from "figma:asset/d8394348e8a44bb86a1601a0be07ad81f560e00a.png";
 import legacyListView from "figma:asset/d9df2e43292d0d39697f8052ac3c2dcb42aa91d4.png";
 import outcomesImage from "../../imports/outcomes-and-impact-1.png";
@@ -1866,238 +1859,40 @@ export function HritProject({ onBack, onNavigateToProject }: HritProjectProps) {
                 Team<span style={{ color: '#EB5097' }}>.</span>
               </h2>
 
-              {/* Description */}
-              <div className="text-white/60 space-y-4">
-                <p style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}>
-                  This initiative was a collaborative effort between <span className="text-white">product design, engineering, AI/ML, and compliance teams</span>. We partnered directly with DoD stakeholders to ensure the platform met rigorous standards in security, accessibility, and user experience.
+              <div
+                className="text-lg text-white/80 leading-relaxed space-y-4"
+                style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
+              >
+                <p className="text-white/60">
+                  This initiative was a collaborative effort between{" "}
+                  <span className="text-white">product design, engineering, AI/ML, and compliance teams</span>. We partnered
+                  directly with DoD stakeholders to ensure the platform met rigorous standards in security, accessibility,
+                  and user experience.
                 </p>
-              </div>
-
-              {/* Team Avatars */}
-              <div className="mt-12 flex items-center gap-6 flex-wrap">
-                {/* Josh Richardson */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarJosh} 
-                      alt="Josh Richardson - Software Implementation and QA"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Josh Richardson
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Software Implementation & QA
-                    </p>
-                  </div>
-                </div>
-
-                {/* Hannah Sinn */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarHannah} 
-                      alt="Hannah Sinn - Conversational Logic and LLM Fine-tuning"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Hannah Sinn
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Conversational Logic & LLM Fine-tuning
-                    </p>
-                  </div>
-                </div>
-
-                {/* James Faulkner */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarJames} 
-                      alt="James Faulkner - Conversational Logic and LLM Fine-tuning"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      James Faulkner
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Conversational Logic & LLM Fine-tuning
-                    </p>
-                  </div>
-                </div>
-
-                {/* Matt Lemieux */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarMatt} 
-                      alt="Matt Lemieux - UX Research and Lead Usability"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Matt Lemieux
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      UX Research & Lead Usability
-                    </p>
-                  </div>
-                </div>
-
-                {/* Karl Zajac */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarKarl} 
-                      alt="Karl Zajac - AI Integration Architect"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Karl Zajac
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      AI Integration Architect
-                    </p>
-                  </div>
-                </div>
-
-                {/* Monty Cook */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarMonty} 
-                      alt="Monty Cook - Chief Innovation Officer"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Monty Cook
-                    </p>
-                    <p 
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Chief Innovation Officer
-                    </p>
-                  </div>
-                </div>
-
-                {/* Daniel Fornica */}
-                <div className="flex flex-col items-center gap-3">
-                  <div 
-                    className="w-24 h-24 rounded-full overflow-hidden border-2 border-white/10"
-                    style={{ 
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      backgroundColor: '#FFFFFF'
-                    }}
-                  >
-                    <img 
-                      src={avatarDaniel} 
-                      alt="Daniel Fornica - UX Design Specialist and Systems Implementation"
-                      className="w-full h-full object-cover"
-                      style={{ imageRendering: '-webkit-optimize-contrast' as any }}
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p 
-                      className="text-white text-sm"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Daniel Fornica
-                    </p>
-                    <p
-                      className="text-white/60 text-xs"
-                      style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
-                    >
-                      Product Designer, AI Systems
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-3 pl-6">
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Product Designer, AI Systems:</strong> Daniel Fornica
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Chief Innovation Officer:</strong> Monty Cook
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>AI Integration Architect:</strong> Karl Zajac
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>UX Research & Lead Usability:</strong> Matt Lemieux
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Software Implementation & QA:</strong> Josh Richardson
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Conversational Logic & LLM Fine-tuning:</strong> Hannah Sinn, James Faulkner
+                  </li>
+                </ul>
+                <p className="mt-6 text-white/60">
+                  We maintained tight feedback loops with DoD program partners through pilot reviews, accessibility
+                  checkpoints, and iterative conversational flows in GovCloud.
+                </p>
               </div>
             </div>
           </motion.div>

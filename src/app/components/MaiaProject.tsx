@@ -28,11 +28,6 @@ import booleansVariantsImage2 from "figma:asset/ac9cb380ac846bebd0b2a07d5c2167af
 import booleansVariantsImage3 from "figma:asset/b808586ea14c40b0edb7330c64a5d7019c7e1741.png";
 import atomsExampleImage from "figma:asset/b7d4d97d8edb91e4958cc4bd9d259289f8179f76.png";
 import atomicDesignDiagram from "figma:asset/57b8006a066d825074be4c47e09b7917e676b698.png";
-import danielPhoto from "figma:asset/388b535163e57fc79f201828d5784df63990acf0.png";
-import montyPhoto from "figma:asset/81665140801fee8ff4dba43088883d3e1b646c67.png";
-import melissaPhoto from "figma:asset/264159335a68003a5bb77134a04bc9204ab4b898.png";
-import joshuaPhoto from "figma:asset/a637e3a170f5a850aae577b234205ef855eb93ef.png";
-import karlPhoto from "figma:asset/59988e80e54f5b7f687b675534da8c0df0834341.png";
 import { useState, useEffect, useRef } from "react";
 
 interface MaiaProjectProps {
@@ -215,6 +210,13 @@ export function MaiaProject({ onBack, onNavigateToProject }: MaiaProjectProps) {
                 Components library
               </button>
               <button 
+                onClick={() => handleScrollToSection('outcomes')}
+                className="block text-left w-full text-white/60 hover:text-white transition-colors cursor-pointer text-sm"
+                style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
+              >
+                Outcomes
+              </button>
+              <button 
                 onClick={() => handleScrollToSection('team')}
                 className="block text-left w-full text-white/60 hover:text-white transition-colors cursor-pointer text-sm"
                 style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
@@ -275,6 +277,17 @@ export function MaiaProject({ onBack, onNavigateToProject }: MaiaProjectProps) {
               <div className="text-white/60 space-y-4">
                 <p>
                   I led the redesign and implementation of the <span className="text-white">Maia Design System</span> to support Avue's Conversational AI platform for DoD agencies. Over three months, I oversaw <span className="text-white">design execution, cross-team collaboration</span>, and the modernization of Avue's component library, introducing refined foundations to enhance <span className="text-white">consistency, efficiency, and scalability</span> across platforms while strengthening alignment between design and development.
+                </p>
+                <p className="text-white/50 text-base">
+                  Program outcomes from HRIT pilot work (cycle time, QA, library adoption) are summarized in{" "}
+                  <button
+                    type="button"
+                    onClick={() => handleScrollToSection("outcomes")}
+                    className="text-[#EB5097] hover:text-white transition-colors cursor-pointer"
+                  >
+                    Outcomes
+                  </button>{" "}
+                  at the end of this case study.
                 </p>
               </div>
             </div>
@@ -1169,10 +1182,88 @@ export function MaiaProject({ onBack, onNavigateToProject }: MaiaProjectProps) {
               </div>
             </div>
 
+            {/* Outcomes */}
+            <div id="outcomes" className="scroll-mt-24 mb-16 mt-24">
+              <h2
+                className="text-white mb-6"
+                style={{
+                  fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
+                  fontSize: "48px",
+                  fontWeight: "500",
+                }}
+              >
+                Outcomes<span style={{ color: "#EB5097" }}>.</span>
+              </h2>
+              <p
+                className="text-white/60 text-lg max-w-3xl mb-8"
+                style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
+              >
+                After modernizing Maia and routing pilots through{" "}
+                <span className="text-white">Storybook, tokens, and Figma MCP → code</span>, Avue tracked delivery
+                and quality on conversational AI pilots for DoD agency tenants. Figures below are{" "}
+                <span className="text-white">program-reported</span> comparisons between the prior legacy-library pilot
+                baseline and the first Maia design-system pilot cohort—not third-party audited, and not solely
+                attributable to design without engineering, security, and agency stakeholders.
+              </p>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 max-w-6xl">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Pilot delivery</p>
+                  <p className="text-2xl text-white mb-1">~24%</p>
+                  <p className="text-white/50 text-sm">
+                    Faster end-to-end pilot program development (kickoff to agency-usable build) on Maia vs prior
+                    ad-hoc UI tracks
+                  </p>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">QA &amp; audit</p>
+                  <p className="text-2xl text-white mb-1">~15%</p>
+                  <p className="text-white/50 text-sm">
+                    Reduction in combined QA time and component compliance auditing per pilot release
+                  </p>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Handoff cycle</p>
+                  <p className="text-2xl text-white mb-1">~28%</p>
+                  <p className="text-white/50 text-sm">
+                    Shorter design-to-development handoff on pilot screens when consuming typed Storybook components
+                  </p>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Library coverage</p>
+                  <p className="text-2xl text-white mb-1">~87%</p>
+                  <p className="text-white/50 text-sm">
+                    Of pilot UI assembled from approved Maia components and semantic tokens (vs one-off styles)
+                  </p>
+                </div>
+              </div>
+
+              <div
+                className="text-white/60 text-lg max-w-3xl space-y-4 mb-8"
+                style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
+              >
+                <p>
+                  <span className="text-white">How we measured:</span> Pilot milestone dates (program management), QA and
+                  audit hours logged per release, Storybook adoption and variant reviews, and design–engineering tickets
+                  tagged for UI drift on the HRIT multi-tenant stack. Storybook visual checks and token-backed components
+                  shifted regressions earlier—aligned with the ~15% QA and audit reduction above.
+                </p>
+                <p>
+                  <span className="text-white">What we continue to watch:</span> Visual regression pass rate in
+                  Storybook, accessibility findings in pre-production review, time-to-onboard new squad members to Maia,
+                  and share of net-new UI still requesting exceptions outside the library.
+                </p>
+                <p className="text-white/50 text-base">
+                  Scope: conversational AI pilots on desktop-first HRIT for federal hiring workflows; metrics describe
+                  design-system contribution within that program context.
+                </p>
+              </div>
+            </div>
+
             {/* Team Section */}
             <div id="team" className="scroll-mt-24 mb-16 mt-24">
               <h2 
-                className="text-white mb-12"
+                className="text-white mb-6"
                 style={{ 
                   fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
                   fontSize: '48px',
@@ -1181,170 +1272,32 @@ export function MaiaProject({ onBack, onNavigateToProject }: MaiaProjectProps) {
               >
                 Team<span style={{ color: '#EB5097' }}>.</span>
               </h2>
-              
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                {/* Daniel Fornica - with real photo */}
-                <div className="flex flex-col">
-                  <div className="aspect-square bg-white/5 rounded-lg overflow-hidden mb-3">
-                    <img 
-                      src={danielPhoto}
-                      alt="Daniel Fornica"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 
-                    className="text-white mb-1"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '16px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    Daniel Fornica
-                  </h3>
-                  <p 
-                    className="text-white/60"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '14px'
-                    }}
-                  >
-                    UX Design Specialist
-                  </p>
-                </div>
 
-                {/* Melissa Ganzfried */}
-                <div className="flex flex-col">
-                  <div className="aspect-square bg-white/5 rounded-lg overflow-hidden mb-3">
-                    <img 
-                      src={melissaPhoto}
-                      alt="Melissa Ganzfried"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 
-                    className="text-white mb-1"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '16px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    Melissa Ganzfried
-                  </h3>
-                  <p 
-                    className="text-white/60"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '14px'
-                    }}
-                  >
-                    Software Developer
-                  </p>
-                </div>
-
-                {/* Monty Cook - CENTER POSITION */}
-                <div className="flex flex-col">
-                  <div className="aspect-square bg-white/5 rounded-lg overflow-hidden mb-3">
-                    <img 
-                      src={montyPhoto}
-                      alt="Monty Cook"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      style={{
-                        objectPosition: 'center center',
-                        transform: 'scale(1.15)',
-                      }}
-                    />
-                  </div>
-                  <h3 
-                    className="text-white mb-1"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '16px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    Monty Cook
-                  </h3>
-                  <p 
-                    className="text-white/60"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '14px'
-                    }}
-                  >
-                    Chief Design Officer
-                  </p>
-                </div>
-
-                {/* Joshua Richardson */}
-                <div className="flex flex-col">
-                  <div className="aspect-square bg-white/5 rounded-lg overflow-hidden mb-3">
-                    <img 
-                      src={joshuaPhoto}
-                      alt="Joshua Richardson"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      style={{
-                        objectPosition: 'center center',
-                        transform: 'scale(1.1)',
-                      }}
-                    />
-                  </div>
-                  <h3 
-                    className="text-white mb-1"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '16px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    Joshua Richardson
-                  </h3>
-                  <p 
-                    className="text-white/60"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '14px'
-                    }}
-                  >
-                    QA
-                  </p>
-                </div>
-
-                {/* Karl Zajac */}
-                <div className="flex flex-col">
-                  <div className="aspect-square bg-white/5 rounded-lg overflow-hidden mb-3">
-                    <img 
-                      src={karlPhoto}
-                      alt="Karl Zajac"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 
-                    className="text-white mb-1"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '16px',
-                      fontWeight: '500'
-                    }}
-                  >
-                    Karl Zajac
-                  </h3>
-                  <p 
-                    className="text-white/60"
-                    style={{ 
-                      fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif',
-                      fontSize: '14px'
-                    }}
-                  >
-                    Principal Engineer
-                  </p>
-                </div>
+              <div
+                className="text-lg text-white/80 leading-relaxed space-y-4"
+                style={{ fontFamily: '"Helvetica Now Display", -apple-system, BlinkMacSystemFont, sans-serif' }}
+              >
+                <ul className="space-y-3 pl-6">
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>UX Design Specialist (lead):</strong> Daniel Fornica
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Chief Design Officer:</strong> Monty Cook
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Software Developer:</strong> Melissa Ganzfried
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>Principal Engineer:</strong> Karl Zajac
+                  </li>
+                  <li className="relative before:content-['•'] before:absolute before:-left-4 before:text-[#EB5097]">
+                    <strong>QA:</strong> Joshua Richardson
+                  </li>
+                </ul>
+                <p className="mt-6 text-white/60">
+                  We kept design and engineering aligned through the Maia token pipeline, Storybook, Figma MCP → code, and
+                  shared library reviews on pilot releases.
+                </p>
               </div>
             </div>
           </motion.div>
