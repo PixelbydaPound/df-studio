@@ -28,6 +28,12 @@ export function Education() {
       year: "Aug 2025 - Oct 2025",
     },
     {
+      id: "ai-design-systems",
+      title: "AI for Design Systems: How to Stay Ahead and Lead",
+      institution: "IxDF - Interaction Design Foundation",
+      year: "Jul 2025",
+    },
+    {
       id: "google-conversation",
       title: "Google Cloud Conversation Design Fundamentals",
       institution: "Google",
