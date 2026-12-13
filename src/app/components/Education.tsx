@@ -46,6 +46,12 @@ export function Education() {
       year: "Feb 2025",
     },
     {
+      id: "design-kpis",
+      title: "Design KPIs: From Insights to Impact",
+      institution: "IxDF - Interaction Design Foundation",
+      year: "Nov 2024",
+    },
+    {
       id: "search-ux",
       title: "How to Design the Perfect Search UX",
       institution: "IxDF - Interaction Design Foundation",
