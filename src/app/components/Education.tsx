@@ -3,6 +3,12 @@ import { ScrollReveal } from "./ScrollReveal";
 export function Education() {
   const education = [
     {
+      id: "agentic-ai-everyone",
+      title: "Agentic AI for Everyone: How to Integrate Agents into Your Day-to-Day Work",
+      institution: "IxDF - Interaction Design Foundation",
+      year: "Dec 2026",
+    },
+    {
       id: "product-adoption-appropriation",
       title: "Get Your Product Used: Adoption and Appropriation",
       institution: "IxDF - Interaction Design Foundation",
@@ -98,6 +104,12 @@ export function Education() {
       title: "How to Design for Augmented and Virtual Reality",
       institution: "IxDF - The Interaction Design Foundation",
       year: "May 2023",
+    },
+    {
+      id: "journey-mapping",
+      title: "Journey Mapping",
+      institution: "IxDF - The Interaction Design Foundation",
+      year: "Apr 2023",
     },
     {
       id: "don-norman",

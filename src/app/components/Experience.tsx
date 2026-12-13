@@ -16,7 +16,7 @@ export function Experience() {
   const experiences = [
     {
       id: "localfluxai",
-      title: "Product Designer",
+      title: "Lead UX Engineer",
       company: "Local Flux",
       period: "Nov 2025 – Current",
       logo: localfluxaiLogo,
